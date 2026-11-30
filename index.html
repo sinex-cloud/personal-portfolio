@@ -203,7 +203,7 @@ build and push     <span class="t-ok">passed</span>   30.9 s</pre></li>
       <div class="tf-text">
         <h3 class="label">What I built</h3>
         <ol class="built">
-          <li>Automated Terraform plan review by building a GitHub App that triggers a Cloud Run service on every pull request, runs policy checks that block risky changes such as <code>roles/owner</code> IAM grants through the Cloud Build API, and requires human approval before any apply</li>
+          <li>Built an AI-assisted Terraform review: a GitHub App triggers a Cloud Run service on every pull request, Cloud Build runs the plan and policy checks that block risky changes such as <code>roles/owner</code> IAM grants, an LLM explains the plan in a PR comment, and a human approves before any apply</li>
           <li>Let routine changes (a new dataset, bucket or IAM permission) be made in a YAML file instead of Terraform code, with reusable BigQuery, Cloud Storage and IAM modules</li>
           <li>Made one part of the shared foundation upgradeable without touching the rest by versioning modules with Git tags and pinning each component to its own release</li>
         </ol>
