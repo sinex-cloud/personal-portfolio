@@ -33,6 +33,64 @@
     steps.forEach((s) => io.observe(s));
   }
 
+  // EKS canary: replays two real runs from Amazon EKS, 10 times faster (a demo, not a live system)
+  const cn = document.querySelector("[data-canary]");
+  if (cn) {
+    const log = cn.querySelector("[data-log]");
+    const st = cn.querySelector(".status"), stText = st.querySelector(".status-text");
+    const tm = cn.querySelector(".cn-timer");
+    const ss = cn.querySelector(".cn-stable"), cs = cn.querySelector(".cn-canary");
+    const RUNS = {
+      bad: [
+        { t: 0, k: "info", x: "Canary gets 20% of traffic", w: 20 },
+        { t: 60, k: "info", x: "Canary gets 50% of traffic", w: 50 },
+        { t: 60, k: "bad", x: "Check 1 failed: error ratio 0.488, limit 0.02" },
+        { t: 90, k: "bad", x: "Check 2 failed: error ratio 0.468, limit 0.02" },
+        { t: 90, k: "bad", x: "Rollout aborted, no person involved" },
+        { t: 96, k: "ok", x: "All traffic back on stable", w: 0, s: ["failed", "aborted"], l: "~96" },
+      ],
+      good: [
+        { t: 0, k: "info", x: "Canary gets 20% of traffic", w: 20 },
+        { t: 60, k: "info", x: "Canary gets 50% of traffic", w: 50 },
+        { t: 60, k: "ok", x: "Check 1 passed" },
+        { t: 90, k: "ok", x: "Check 2 passed" },
+        { t: 120, k: "ok", x: "Check 3 passed" },
+        { t: 122, k: "ok", x: "Promoted: all traffic on the new version", w: 100, s: ["passed", "promoted"] },
+      ],
+    };
+    const SPEED = 10;
+    let timers = [], raf = 0, id = 0;
+    const split = (w) => {
+      ss.style.width = 100 - w + "%"; cs.style.width = w + "%";
+      ss.firstChild.textContent = "stable " + (100 - w) + "%";
+      cs.firstChild.textContent = w === 100 ? "new version 100%" : "canary " + w + "%";
+    };
+    const setSt = (s, txt) => { st.dataset.state = s; stText.textContent = txt; cn.dataset.state = s; };
+    const add = (e) => {
+      const li = document.createElement("li"); li.className = e.k;
+      const t = document.createElement("time"); t.textContent = (e.l || e.t) + " s";
+      const x = document.createElement("span"); x.textContent = e.x;
+      li.append(t, x); log.append(li);
+    };
+    const apply = (e) => { add(e); if (e.w !== undefined) split(e.w); if (e.s) setSt(...e.s); };
+    const play = (name) => {
+      const me = ++id, ev = RUNS[name], end = ev[ev.length - 1];
+      timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+      log.textContent = ""; split(0); setSt("running", "canary");
+      if (reduce) { ev.forEach(apply); tm.textContent = (end.l || end.t) + " s"; return; }
+      ev.forEach((e) => timers.push(setTimeout(() => apply(e), (e.t * 1000) / SPEED)));
+      const t0 = performance.now();
+      const tick = (now) => {
+        if (me !== id) return;
+        const t = ((now - t0) / 1000) * SPEED;
+        if (t < end.t) { tm.textContent = Math.floor(t) + " s"; raf = requestAnimationFrame(tick); }
+        else tm.textContent = (end.l || end.t) + " s";
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    cn.querySelectorAll("[data-ship]").forEach((b) => b.addEventListener("click", () => play(b.dataset.ship)));
+  }
+
   // Terraform approval gate (a demo of the flow, not a live system)
   const gate = document.querySelector("[data-gate]");
   if (gate) {
@@ -92,16 +150,6 @@
     }
   }
 
-  // Cursor-lit dot grid in the hero
-  const hero = document.querySelector(".hero");
-  if (hero && !reduce && matchMedia("(hover: hover)").matches) {
-    let pend = 0, mx = 0, my = 0;
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
-      if (!pend) pend = requestAnimationFrame(() => { pend = 0; hero.style.setProperty("--mx", mx + "px"); hero.style.setProperty("--my", my + "px"); });
-    });
-  }
-
   // Scroll progress bar
   const bar = document.querySelector(".progress i");
   const prog = () => { const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = "scaleX(" + (m > 0 ? scrollY / m : 0) + ")"; };
@@ -109,7 +157,7 @@
 
   // Reveal on scroll, then drop the classes so hover transforms work
   if (!reduce) {
-    const items = document.querySelectorAll(".stat, .cards li, .xp-card, .built li, .edu > div, .gate, .tf-text .btn, .prod");
+    const items = document.querySelectorAll(".stat, .cards li, .xp-card, .built li, .edu > div, .gate, .canary, .tf-text .btn, .prod");
     const rio = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       rio.unobserve(e.target);
