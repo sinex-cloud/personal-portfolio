@@ -358,3 +358,6 @@ code { font: 500 .88em var(--mono); background: rgba(212,232,255,.12); border-ra
   .route.reset .rt-dot { background: var(--hi); border-color: var(--hi); }
   .route.reset .rt-packet { opacity: 0; }
 }
+
+/* On phones the text sits straight over the drawing, so keep the drawing quiet */
+@media (max-width: 720px) { .world { opacity: .45; } }

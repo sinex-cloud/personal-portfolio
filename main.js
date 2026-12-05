@@ -2,6 +2,7 @@
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   root.classList.add("js");
+  const tell = (detail) => dispatchEvent(new CustomEvent("world", { detail }));
 
   // Scroll story: the sticky pipeline follows whichever step is in the middle of the screen
   const stage = document.querySelector("[data-stage]");
@@ -25,6 +26,7 @@
       status.dataset.state = done ? "passed" : "running";
       status.querySelector(".status-text").textContent = done ? "passed" : "running";
       timer.textContent = secs[n];
+      tell({ type: "step", n });
     };
     show(1);
     const io = new IntersectionObserver((es) => {
@@ -62,10 +64,11 @@
     let timers = [], raf = 0, id = 0;
     const split = (w) => {
       ss.style.width = 100 - w + "%"; cs.style.width = w + "%";
+      tell({ type: "canary", w });
       ss.firstChild.textContent = "stable " + (100 - w) + "%";
       cs.firstChild.textContent = w === 100 ? "new version 100%" : "canary " + w + "%";
     };
-    const setSt = (s, txt) => { st.dataset.state = s; stText.textContent = txt; cn.dataset.state = s; };
+    const setSt = (s, txt) => { st.dataset.state = s; stText.textContent = txt; cn.dataset.state = s; tell({ type: "canary", state: s }); };
     const add = (e) => {
       const li = document.createElement("li"); li.className = e.k;
       const t = document.createElement("time"); t.textContent = (e.l || e.t) + " s";
@@ -101,6 +104,7 @@
     const at = gate.querySelector(".g-apply-text");
     const set = (approved) => {
       gate.dataset.state = approved ? "approved" : "waiting";
+      tell({ type: "gate", approved });
       ok.hidden = approved; undo.hidden = !approved;
       gt.textContent = approved ? "approved by a person" : "waiting for a person";
       at.textContent = approved ? "runs now" : "blocked";
@@ -211,4 +215,13 @@
       setTimeout(() => (label.textContent = "Copy"), 1600);
     });
   });
+
+  // The 3D world behind the page. Without WebGL (or if the script is blocked) the flat blueprint page is the finished page.
+  const canvas = document.querySelector(".world canvas");
+  const hasGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
+  if (canvas && hasGL) {
+    const off = () => { document.querySelector(".world").hidden = true; };
+    const load = () => import("./world.js").then((m) => m.start(canvas, { reduce, isWide: () => innerWidth > 720, onFail: off })).catch(off);
+    "requestIdleCallback" in window ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 300);
+  }
 })();
