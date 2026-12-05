@@ -191,11 +191,12 @@ export async function start(canvas, { reduce = false, isWide = () => true, onFai
   let sections = [], anchors = [], P = 0, camT = 0;
   const measure = () => {
     sections = [...document.querySelectorAll("[data-sheet]")];
-    anchors = sections.map((el) => { const r = el.getBoundingClientRect(), top = r.top + scrollY, h = r.height; return { a: top + h * 0.3, b: top + h * 0.7 }; });
+    const phone = !isWide();
+    anchors = sections.map((el) => { const r = el.getBoundingClientRect(), top = r.top + scrollY, h = r.height; return phone ? { a: top, b: top + Math.min(h * 0.5, innerHeight * 0.6) } : { a: top + h * 0.3, b: top + h * 0.7 }; });
   };
   const pAt = () => {
     if (!anchors.length) return 0;
-    const c = scrollY + innerHeight * 0.5;
+    const c = scrollY + innerHeight * (isWide() ? 0.5 : 0.3);
     if (c <= anchors[0].b) return 0;
     for (let i = 0; i < anchors.length - 1; i++) if (c < anchors[i + 1].a) return i + sm(anchors[i].b, anchors[i + 1].a, c);
     return anchors.length - 1;
@@ -208,7 +209,7 @@ export async function start(canvas, { reduce = false, isWide = () => true, onFai
     if (Math.abs(w - W) < 2 && Math.abs(h - H) < 120 && W > 1) return false; // ignore the address bar growing and shrinking
     W = w; H = h; wide = isWide();
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, wide ? 1.5 : 1.25)); renderer.setSize(W, H, false);
-    camera.aspect = W / H; camera.updateProjectionMatrix(); return true;
+    camera.aspect = W / H; camera.fov = wide ? 35 : 50; camera.updateProjectionMatrix(); return true;
   };
 
   // ---- demo events ----
@@ -235,15 +236,16 @@ export async function start(canvas, { reduce = false, isWide = () => true, onFai
     const ti = now / 1000, k = 1 - Math.exp(-dt * 6);
     const pTarget = reduce ? Math.round(pAt()) : pAt();
     P = reduce ? pTarget : P + (pTarget - P) * (1 - Math.exp(-dt * 5));
+    if (!wide) canvas.style.opacity = (0.3 + 0.7 * sm(0.05, 0.7, P)).toFixed(3); // the hero text sits straight on the drawing, so keep it quiet there
     const i0 = Math.min(Math.floor(P), POSE.length - 1), i1 = Math.min(i0 + 1, POSE.length - 1), f = P - i0, e = f * f * (3 - 2 * f);
     const A = POSE[i0], B = POSE[i1];
-    const yaw = MathUtils.degToRad(lerp(A.yaw, B.yaw, e) + smx * 5), pitch = MathUtils.degToRad(lerp(A.pitch, B.pitch, e) - smy * 2), dist = lerp(A.dist, B.dist, e) * (wide ? 1 : 1.18);
+    const yaw = MathUtils.degToRad(lerp(A.yaw, B.yaw, e) + smx * 5), pitch = MathUtils.degToRad(lerp(A.pitch, B.pitch, e) - smy * 2), dist = lerp(A.dist, B.dist, e) * (wide ? 1 : 1.12);
     const sa = STOPS[i0], sb = STOPS[i1];
     tgt.set(lerp(sa[0], sb[0], e) + lerp(A.ox, B.ox, e), lerp(A.ty, B.ty, e), lerp(sa[1], sb[1], e) + lerp(A.oz, B.oz, e));
     camPos.set(tgt.x + dist * Math.sin(yaw) * Math.cos(pitch), tgt.y + dist * Math.sin(pitch), tgt.z + dist * Math.cos(yaw) * Math.cos(pitch));
     camera.position.copy(camPos); camera.lookAt(tgt);
     const shift = lerp(A.shift, B.shift, e);
-    if (wide) camera.setViewOffset(W, H, -shift * W, 0, W, H); else camera.setViewOffset(W, H, 0, 0.2 * H, W, H);
+    if (wide) camera.setViewOffset(W, H, -shift * W, 0, W, H); else camera.setViewOffset(W, H, 0, 0.27 * H, W, H);
 
     // the road is drawn ahead of the camera; on load it draws itself
     camT = lerp(ts[i0], ts[i1], e);

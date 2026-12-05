@@ -4,15 +4,57 @@
   root.classList.add("js");
   const tell = (detail) => dispatchEvent(new CustomEvent("world", { detail }));
 
-  // Scroll story: the step in the middle of the screen is lit, and the 3D pipeline follows it
+  // Scroll story: the step in the middle of the screen is lit, and the 3D pipeline follows it.
+  // On phones the steps are a row you swipe, so the lit step is the one centred in that row.
   const steps = [...document.querySelectorAll(".step")];
+  const phone = matchMedia("(max-width: 720px)");
   if (steps.length) {
-    const show = (n) => { steps.forEach((s) => s.classList.toggle("on", +s.dataset.step === n)); tell({ type: "step", n }); };
+    const hint = document.querySelector("[data-hint]");
+    const show = (n) => {
+      steps.forEach((s) => s.classList.toggle("on", +s.dataset.step === n));
+      if (hint) hint.textContent = "Swipe the run · step " + n + " of " + steps.length;
+      tell({ type: "step", n });
+    };
     show(1);
     const io = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) show(+e.target.dataset.step); });
+      es.forEach((e) => { if (e.isIntersecting && !phone.matches) show(+e.target.dataset.step); });
     }, { rootMargin: "-45% 0px -45% 0px" });
     steps.forEach((s) => io.observe(s));
+    const row = document.querySelector(".steps");
+    const rio = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting && phone.matches) show(+e.target.dataset.step); });
+    }, { root: row, threshold: 0.6 });
+    steps.forEach((s) => rio.observe(s));
+  }
+
+  // Phone dock: the road, as a row of dots. Shows where you are and jumps to a sheet.
+  {
+    const sheets = [...document.querySelectorAll("[data-sheet]")];
+    const dock = document.createElement("nav");
+    dock.className = "dock"; dock.setAttribute("aria-label", "Jump to a section");
+    dock.innerHTML = '<p class="dock-label"><span data-dock-n></span><span data-dock-name></span></p><div class="dock-road"></div>';
+    const road = dock.querySelector(".dock-road");
+    const dots = sheets.map((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", s.dataset.label);
+      b.addEventListener("click", () => (i ? s.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }) : scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })));
+      road.append(b); return b;
+    });
+    document.body.append(dock);
+    const nEl = dock.querySelector("[data-dock-n]"), nameEl = dock.querySelector("[data-dock-name]");
+    let cur = -1, tick = 0;
+    const upd = () => {
+      tick = 0;
+      let k = 0;
+      sheets.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * 0.45) k = i; });
+      if (k === cur) return;
+      cur = k;
+      dots.forEach((d, i) => { d.classList.toggle("on", i === k); d.classList.toggle("done", i < k); });
+      nEl.textContent = String(k + 1).padStart(2, "0") + " / " + String(sheets.length).padStart(2, "0");
+      nameEl.textContent = sheets[k].dataset.label;
+    };
+    addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true });
+    upd();
   }
 
   // EKS canary: replays two real runs from Amazon EKS, 10 times faster (a demo, not a live system)

@@ -339,5 +339,26 @@ code { font: 500 .88em var(--mono); background: rgba(212,232,255,.12); border-ra
   .route.reset .rt-packet { opacity: 0; }
 }
 
-/* On phones the text sits straight over the drawing, so keep the drawing quiet */
-@media (max-width: 720px) { .world { opacity: .45; } }
+/* Phones: the drawing is the window each sheet opens with, the sheets are frosted glass over it, and a road of dots at the bottom shows where you are */
+.dock, .swipe-hint { display: none; }
+@media (max-width: 720px) {
+  .proj { padding-top: 38vh; padding-top: 38svh; padding-bottom: 26px; }
+  .sheet { background: rgba(7, 38, 77, .74); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .hero { padding-bottom: 8px; }
+  .headline, .hero .lead { text-shadow: 0 0 14px #0C3B73, 0 1px 0 #0C3B73; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .dock { display: flex; flex-direction: column; gap: 4px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 8px 14px calc(6px + env(safe-area-inset-bottom, 0px)); background: rgba(6, 33, 66, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--ln-dim); }
+  .dock-label { margin: 0; display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ln); }
+  .dock-label span:first-child { color: var(--hi); }
+  .dock-road { position: relative; display: flex; }
+  .dock-road::before { content: ""; position: absolute; left: calc(100% / 14); right: calc(100% / 14); top: 50%; border-top: 2px dashed var(--ln-dim); }
+  .dock-road button { position: relative; flex: 1; height: 34px; padding: 0; border: 0; background: none; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+  .dock-road button::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--bp-deep); border: 2px solid var(--ln); transition: all .25s; }
+  .dock-road button.done::before { background: var(--ln); }
+  .dock-road button.on::before { width: 18px; height: 18px; background: var(--hi); border-color: var(--hi); box-shadow: 0 0 0 5px rgba(255, 216, 77, .22); }
+  .swipe-hint { display: block; margin: 0 0 8px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--hi); }
+  .story-grid .steps { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(24px * -1); padding: 8px 24px 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .story-grid .steps::-webkit-scrollbar { display: none; }
+  .story-grid .step { flex: 0 0 86%; scroll-snap-align: center; opacity: .55; transition: opacity .3s; }
+  .story-grid .step.on { opacity: 1; }
+}
