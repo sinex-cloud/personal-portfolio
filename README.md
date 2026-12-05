@@ -27,7 +27,7 @@ Four small interactive pieces, each built from real data from my own projects.
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript. There is no framework, no build step and no tracking. The fonts (Bricolage Grotesque, Geist and Geist Mono) load from Google Fonts. The animations turn off when the visitor's system asks for reduced motion.
+Plain HTML, CSS and JavaScript. There is no framework, no build step to deploy and no tracking. The hero pipeline also has a small 3D scene (three.js, WebGL) that loads after the page. If WebGL is missing or the file fails to load, the flat pipeline stays as it was. The glow (bloom) turns off on small screens and on slow GPUs. Add `?fx` or `?nofx` to the URL to force it on or off when testing. The fonts (Bricolage Grotesque, Geist and Geist Mono) load from Google Fonts. The animations turn off when the visitor's system asks for reduced motion.
 
 ## Run locally
 
@@ -43,9 +43,22 @@ Then open http://127.0.0.1:8765.
 |---|---|
 | `index.html` | All the content, plus a small inline SVG icon sprite |
 | `styles.css` | Colors, layout and motion |
+| `hero3d.js` | The 3D hero scene, bundled and minified (three.js included, about 150 KB gzipped). Loaded on the side by `main.js` |
+| `src/hero3d.src.js` | Source of the 3D scene. Rebuild with the command below |
 | `main.js` | The hero replay, the EKS canary replay, the scroll story, the approval gate, the copy-email button |
 | `og.html` → `og.png` | Social preview image (the regenerate command is in `og.html`) |
 | `Ahmed_Brini_Resume.pdf` | The resume behind the download buttons |
+
+## Rebuild the 3D scene
+
+Only needed after editing `src/hero3d.src.js`. Install three.js and esbuild in a scratch folder, outside this repo:
+
+```bash
+npm install three@0.187.0 esbuild
+NODE_PATH=./node_modules ./node_modules/.bin/esbuild src/hero3d.src.js --bundle --minify --format=esm --target=es2020 --outfile=hero3d.js
+```
+
+Run the second command from this repo and point `NODE_PATH` and the esbuild path at that scratch folder.
 
 ## Deploy
 

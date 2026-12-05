@@ -120,7 +120,17 @@
     const tm = dep.querySelector(".d-timer");
     const btn = dep.querySelector("[data-run]");
     const START = 0.5, SCALE = 0.07, END = 8;
-    let raf = 0, id = 0;
+    let raf = 0, id = 0, gl = null, glStart = 0;
+    // 3D scene: loads on the side. If anything fails, the flat route below stays exactly as it was.
+    if (window.WebGLRenderingContext) {
+      const cv = dep.querySelector(".gl canvas");
+      const off = () => { gl = null; delete dep.dataset.gl; };
+      dep.dataset.gl = "pending";
+      import("./hero3d.js")
+        .then((m) => m.start(cv, { reduce, isWide: () => matchMedia("(min-width: 721px)").matches, onFail: off }))
+        .then((api) => { gl = api; dep.dataset.gl = "on"; if (glStart) gl.run(glStart); })
+        .catch(off);
+    }
     const setSt = (s) => { st.dataset.state = s; stText.textContent = s; };
     const run = () => {
       const me = ++id;
@@ -133,6 +143,7 @@
       route.classList.add("run");
       setSt("running"); tm.textContent = "0 s";
       const t0 = performance.now();
+      glStart = t0; if (gl) gl.run(t0);
       const tick = (now) => {
         if (me !== id) return;
         const t = (now - t0) / 1000;
