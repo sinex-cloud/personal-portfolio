@@ -82,7 +82,7 @@
       const t0 = performance.now();
       const tick = (now) => {
         if (me !== id) return;
-        const t = ((now - t0) / 1000) * SPEED;
+        const t = Math.max(0, ((now - t0) / 1000) * SPEED);
         if (t < end.t) { tm.textContent = Math.floor(t) + " s"; raf = requestAnimationFrame(tick); }
         else tm.textContent = (end.l || end.t) + " s";
       };
@@ -120,17 +120,7 @@
     const tm = dep.querySelector(".d-timer");
     const btn = dep.querySelector("[data-run]");
     const START = 0.5, SCALE = 0.07, END = 8;
-    let raf = 0, id = 0, gl = null, glStart = 0;
-    // 3D scene: loads on the side. If anything fails, the flat route below stays exactly as it was.
-    if (window.WebGLRenderingContext) {
-      const cv = dep.querySelector(".gl canvas");
-      const off = () => { gl = null; delete dep.dataset.gl; };
-      dep.dataset.gl = "pending";
-      import("./hero3d.js")
-        .then((m) => m.start(cv, { reduce, isWide: () => matchMedia("(min-width: 721px)").matches, onFail: off }))
-        .then((api) => { gl = api; dep.dataset.gl = "on"; if (glStart) gl.run(glStart); })
-        .catch(off);
-    }
+    let raf = 0, id = 0;
     const setSt = (s) => { st.dataset.state = s; stText.textContent = s; };
     const run = () => {
       const me = ++id;
@@ -143,10 +133,9 @@
       route.classList.add("run");
       setSt("running"); tm.textContent = "0 s";
       const t0 = performance.now();
-      glStart = t0; if (gl) gl.run(t0);
       const tick = (now) => {
         if (me !== id) return;
-        const t = (now - t0) / 1000;
+        const t = Math.max(0, (now - t0) / 1000);
         tm.textContent = Math.floor(Math.max(0, Math.min(84, (t - START) / SCALE))) + " s";
         if (t < 7.2) { raf = requestAnimationFrame(tick); return; }
         setSt("passed"); tm.textContent = tm.dataset.final;
@@ -161,6 +150,14 @@
     }
   }
 
+  // Live time in Tunis (the one fact about me that is always true right now)
+  const tun = document.querySelector("[data-tunis]");
+  if (tun) {
+    const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Tunis", hour: "2-digit", minute: "2-digit" });
+    const t = () => { tun.textContent = f.format(new Date()); };
+    t(); setInterval(t, 15000);
+  }
+
   // Scroll progress bar
   const bar = document.querySelector(".progress i");
   const prog = () => { const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = "scaleX(" + (m > 0 ? scrollY / m : 0) + ")"; };
@@ -168,7 +165,7 @@
 
   // Reveal on scroll, then drop the classes so hover transforms work
   if (!reduce) {
-    const items = document.querySelectorAll(".stat, .cards li, .xp-card, .built li, .edu > div, .gate, .canary, .tf-text .btn, .prod");
+    const items = document.querySelectorAll(".stat, .cards li, .xp-card, .built li, .edu > div, .gate, .canary, .prod");
     const rio = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       rio.unobserve(e.target);
@@ -192,7 +189,7 @@
       cio.disconnect();
       const t0 = performance.now(), dur = 1300;
       const step = (now) => {
-        const p = Math.min(1, (now - t0) / dur);
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
         el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
         if (p < 1) requestAnimationFrame(step);
       };

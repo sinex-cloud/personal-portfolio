@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ahmed Brini | Software Engineering Student, Cloud &amp; DevOps</title>
   <meta name="description" content="Software engineering student focused on Cloud &amp; DevOps across AWS and GCP: Kubernetes and GitOps on Amazon EKS, Terraform, GitLab CI/CD and security scanning. Open to a capstone project internship (PFE) starting January 2027, preferably 4 to 6 months, anywhere in the world.">
-  <meta name="theme-color" content="#ECE9E1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C3B73">
   <link rel="canonical" href="https://ahmedbrini.vercel.app/">
 
   <meta property="og:type" content="website">
@@ -21,7 +21,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Caveat:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -42,12 +43,18 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+  </defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 90 56"><path d="M4 8C20 4 44 8 60 24c8 8 14 16 20 26M80 50 66 46M80 50l2-15"/></symbol>
+  <symbol id="i-pen-l" viewBox="0 0 90 56"><path d="M86 8C70 4 46 8 30 24 22 32 16 40 10 50M10 50l14-4M10 50l-2-15"/></symbol>
 </svg>
+<div class="world" aria-hidden="true"><canvas></canvas></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><i></i></div>
 
@@ -57,42 +64,52 @@
     <nav aria-label="Main"><ul class="nav-links">
       <li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
     </ul></nav>
-    <a class="btn btn-small btn-ink" href="Ahmed_Brini_Resume.pdf" download>Resume<svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <span class="nav-cta"><a class="btn btn-small btn-line nav-mail" href="#contact">Email</a><a class="btn btn-small btn-hi" href="Ahmed_Brini_Resume.pdf" download>Resume<svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a></span>
   </div>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="container">
-    <p class="avail rise" style="--rd:0s"><span class="dot" aria-hidden="true"></span>Software engineering student in Tunis, focused on Cloud &amp; DevOps. Open to a capstone internship (PFE) from January 2027.</p>
-    <h1 class="headline"><span class="w" style="--i:0">I</span> <span class="w" style="--i:1">build</span> <span class="w" style="--i:2">the</span> <span class="w" style="--i:3">road</span> <span class="w" style="--i:4">from</span> <span class="hl"><span class="w" style="--i:5">git</span> <span class="w" style="--i:6">push</span></span> <span class="w" style="--i:7">to</span> <span class="w" style="--i:8">live</span> <span class="w" style="--i:9">servers.</span></h1>
-    <p class="lead rise" style="--rd:.9s">Kubernetes and Argo CD on Amazon EKS, Terraform and GitLab CI/CD on Google Cloud, with security scanners and SLO checks as the gate.</p>
+<section class="hero" id="top" data-sheet>
+  <div class="container hero-grid">
+    <div class="hero-main">
+      <p class="avail rise" style="--rd:0s"><span class="dot" aria-hidden="true"></span>Software engineering student in Tunis, focused on Cloud &amp; DevOps. Open to a capstone internship (PFE) from January 2027.</p>
+      <h1 class="headline"><span class="w" style="--i:0">I</span> <span class="w" style="--i:1">build</span> <span class="w" style="--i:2">the</span> <span class="w" style="--i:3">road</span> <span class="w" style="--i:4">from</span> <span class="hl"><span class="w" style="--i:5">git</span> <span class="w" style="--i:6">push</span></span> <span class="w" style="--i:7">to</span> <span class="w" style="--i:8">live</span> <span class="w" style="--i:9">servers.</span></h1>
+      <p class="lead rise" style="--rd:.9s">Kubernetes and Argo CD on Amazon EKS, Terraform and GitLab CI/CD on Google Cloud, with security scanners and SLO checks as the gate.</p>
 
-    <div class="deploy rise" style="--rd:1.1s" data-deploy>
-      <div class="gl" aria-hidden="true"><canvas></canvas></div>
-      <ol class="route" aria-label="A push travelling through test, build, deploy and live">
-        <li style="--d:.5s"><span class="rt-dot"></span><b>push</b><i>git push to main</i></li>
-        <li style="--d:1.67s"><span class="rt-dot"></span><b>test</b><i>16.7 s</i></li>
-        <li style="--d:3.83s"><span class="rt-dot"></span><b>build</b><i>30.9 s</i></li>
-        <li style="--d:6.4s"><span class="rt-dot"></span><b>deploy</b><i>36.5 s</i></li>
-        <li style="--d:7.2s"><span class="rt-dot"></span><b>live</b><i>2 of 2 servers</i></li>
-        <span class="rt-line" aria-hidden="true"></span><span class="rt-packet" aria-hidden="true"></span>
-      </ol>
-      <div class="deploy-bar">
-        <span class="status" data-state="passed"><i></i><span class="status-text">passed</span></span>
-        <span class="d-timer" data-final="84 s">84 s</span>
-        <span class="d-note">My real pipeline run, played 14 times faster.</span>
-        <button class="btn btn-line btn-small" type="button" data-run>Run it again</button>
+      <div class="deploy rise" style="--rd:1.1s" data-deploy>
+        <ol class="route" aria-label="A push travelling through test, build, deploy and live">
+          <li style="--d:.5s"><span class="rt-dot"></span><b>push</b><i>git push to main</i></li>
+          <li style="--d:1.67s"><span class="rt-dot"></span><b>test</b><i>16.7 s</i></li>
+          <li style="--d:3.83s"><span class="rt-dot"></span><b>build</b><i>30.9 s</i></li>
+          <li style="--d:6.4s"><span class="rt-dot"></span><b>deploy</b><i>36.5 s</i></li>
+          <li style="--d:7.2s"><span class="rt-dot"></span><b>live</b><i>2 of 2 servers</i></li>
+          <span class="rt-line" aria-hidden="true"></span><span class="rt-packet" aria-hidden="true"></span>
+        </ol>
+        <div class="deploy-bar">
+          <span class="status" data-state="passed"><i></i><span class="status-text">passed</span></span>
+          <span class="d-timer" data-final="84 s">84 s</span>
+          <span class="d-note">My real pipeline run, played 14 times faster.</span>
+          <button class="btn btn-line btn-small" type="button" data-run>Run it again</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-hi" href="#work">See my work<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+        <a class="btn btn-line" href="Ahmed_Brini_Resume.pdf" download>Download resume<svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
+        <ul class="links">
+          <li><a href="https://gitlab.com/brinidev" target="_blank" rel="noopener noreferrer">GitLab<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="https://github.com/sinex-cloud" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="https://www.linkedin.com/in/ahmedbrini/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
       </div>
     </div>
 
-    <div class="actions">
-      <a class="btn btn-vermilion" href="#work">See my work<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
-      <a class="btn btn-line" href="Ahmed_Brini_Resume.pdf" download>Download resume<svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
-      <ul class="links">
-        <li><a class="" href="https://gitlab.com/brinidev" target="_blank" rel="noopener noreferrer">GitLab<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="" href="https://github.com/sinex-cloud" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a class="" href="https://www.linkedin.com/in/ahmedbrini/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      </ul>
-    </div>
+    <aside class="hero-side">
+      <figure class="polaroid rise" style="--rd:.5s">
+        <img src="ahmed.jpg" width="900" height="900" alt="Portrait of Ahmed Brini" decoding="async" fetchpriority="high">
+        <figcaption class="hand">Ahmed, Tunis · <span data-tunis>now</span></figcaption>
+      </figure>
+      <p class="hand hello"><span class="ar" lang="ar" dir="rtl">مرحبا</span> · hello · bonjour</p>
+      <p class="stamp" aria-label="Open to a capstone internship (PFE) from January 2027"><span>Open to</span><b>PFE · Jan 2027</b></p>
+    </aside>
   </div>
 </section>
 
@@ -105,13 +122,14 @@
   </ul></div>
 </section>
 
-<section class="tf eks" id="work" aria-labelledby="eks-title">
+<section class="proj pos-l eks" id="work" aria-labelledby="eks-title" data-sheet>
   <div class="container">
-    <p class="eyebrow">Project 01 · Nov. 2026 - Dec. 2026</p>
-    <h2 class="tf-title" id="eks-title">Kubernetes GitOps Platform on Amazon EKS</h2>
-    <p class="tf-lead">Every release ships from Git as a canary. Prometheus checks it every 30 seconds and promotes it or rolls it back on its own. Ship one and watch.</p>
+    <div class="col sheet">
+      <p class="tab">Sheet 02 · Amazon EKS</p>
+      <p class="eyebrow">Project 01 · Nov. 2026 - Dec. 2026</p>
+      <h2 class="p-title" id="eks-title">Kubernetes GitOps Platform on Amazon EKS</h2>
+      <p class="p-lead">Every release ships from Git as a canary. Prometheus checks it every 30 seconds and promotes it or rolls it back on its own. Ship one and watch.</p>
 
-    <div class="tf-grid">
       <div class="canary" data-canary data-state="failed">
         <div class="cn-head"><span>shop-api · Argo Rollouts on EKS</span><span class="cn-state"><span class="status" data-state="failed"><i></i><span class="status-text">aborted</span></span><span class="cn-timer">96 s</span></span></div>
         <div class="cn-body">
@@ -127,45 +145,47 @@
           </ol>
         </div>
         <div class="cn-foot"><span>Real timings from Amazon EKS on Dec. 4, 2026, played 10 times faster.</span>
-          <span class="gate-actions"><button class="btn btn-line btn-small" type="button" data-ship="good">Ship a good release</button><button class="btn btn-vermilion btn-small" type="button" data-ship="bad">Ship a bad release</button></span></div>
+          <span class="gate-actions"><button class="btn btn-line btn-small" type="button" data-ship="good">Ship a good release</button><button class="btn btn-pen btn-small" type="button" data-ship="bad">Ship a bad release</button></span></div>
       </div>
 
-      <div class="tf-text">
-        <h3 class="label">What I built</h3>
-        <ol class="built">
-          <li>Built a GitOps platform on Amazon EKS with Terraform, Argo CD and GitHub Actions, and rebuilt it from Git in about 22 minutes after destroying all 46 AWS resources (one manual certificate fix)</li>
-          <li>Aborted a bad release automatically in 90 s under k6 load by gating each Argo Rollouts canary on Prometheus checks (error rate under 2%, p95 latency under 300 ms)</li>
-          <li>Cut full rollback from 2 min 46 s to about 96 s by tracing rejected Ingress updates (x509 errors) to a load balancer webhook certificate that changed on every sync, and telling Argo CD to ignore it</li>
-          <li>Ran failure drills under load: a replacement pod was Ready 33 s after a node was terminated, and the autoscaler (HPA) scaled from 2 to 6 pods under a 6x traffic spike with 0 failed of 109,501 requests</li>
-        </ol>
-        <p class="tf-links"><a class="btn btn-ink" href="https://github.com/sinex-cloud/eks-gitops-platform" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line-dark" href="https://github.com/sinex-cloud/eks-gitops-platform-config" target="_blank" rel="noopener noreferrer">Config repo<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        <p class="stack">Amazon EKS · Kubernetes · Terraform · Argo CD · Argo Rollouts · Helm · Prometheus · Grafana · PromQL · k6 · GitHub Actions</p>
-      </div>
+      <h3 class="label">What I built</h3>
+      <ol class="built">
+        <li>Built a GitOps platform on Amazon EKS with Terraform, Argo CD and GitHub Actions, and rebuilt it from Git in about 22 minutes after destroying all 46 AWS resources (one manual certificate fix)</li>
+        <li>Aborted a bad release automatically in 90 s under k6 load by gating each Argo Rollouts canary on Prometheus checks (error rate under 2%, p95 latency under 300 ms)</li>
+        <li>Cut full rollback from 2 min 46 s to about 96 s by tracing rejected Ingress updates (x509 errors) to a load balancer webhook certificate that changed on every sync, and telling Argo CD to ignore it</li>
+        <li>Ran failure drills under load: a replacement pod was Ready 33 s after a node was terminated, and the autoscaler (HPA) scaled from 2 to 6 pods under a 6x traffic spike with 0 failed of 109,501 requests</li>
+      </ol>
+      <p class="tf-links"><a class="btn btn-hi" href="https://github.com/sinex-cloud/eks-gitops-platform" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="https://github.com/sinex-cloud/eks-gitops-platform-config" target="_blank" rel="noopener noreferrer">Config repo<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <p class="stack">Amazon EKS · Kubernetes · Terraform · Argo CD · Argo Rollouts · Helm · Prometheus · Grafana · PromQL · k6 · GitHub Actions</p>
+      <p class="eks-note">Load came from k6 on a laptop in Tunisia. A good release still had 0.23% of requests fail as load balancer 503s in the minute of promotion, so it is not zero downtime yet. Each drill is one sample, and the repository has the full results and caveats.</p>
+      <p class="hand note note-r">one manual certificate fix, and I left it in the write-up<svg class="pen" aria-hidden="true"><use href="#i-pen-l"/></svg></p>
     </div>
-    <p class="eks-note">Load came from k6 on a laptop in Tunisia. A good release still had 0.23% of requests fail as load balancer 503s in the minute of promotion, so it is not zero downtime yet. Each drill is one sample, and the repository has the full results and caveats.</p>
   </div>
 </section>
 
-<section class="story" aria-labelledby="story-title">
+<section class="proj pos-l story" aria-labelledby="story-title" data-sheet>
   <div class="container">
-    <p class="eyebrow">Project 02 · Oct. 2026 - Nov. 2026</p>
-    <h2 class="story-title" id="story-title">Secure CI/CD Delivery Pipeline on GCP</h2>
-    <p class="story-lead">A push to main is tested, scanned for secrets and vulnerabilities, and goes live on two Google Cloud servers in under two minutes, with no manual steps. Scroll through one real run.</p>
+    <div class="col sheet">
+      <p class="tab">Sheet 03 · Google Cloud</p>
+      <p class="eyebrow">Project 02 · Oct. 2026 - Nov. 2026</p>
+      <h2 class="p-title" id="story-title">Secure CI/CD Delivery Pipeline on GCP</h2>
+      <p class="p-lead">A push to main is tested, scanned for secrets and vulnerabilities, and goes live on two Google Cloud servers in under two minutes, with no manual steps. Scroll through one real run.</p>
+    </div>
 
     <div class="story-grid">
       <ol class="steps">
-        <li class="step" data-step="1"><span class="step-n">01</span><h3>Push</h3><p>A push to main starts a GitLab CI/CD pipeline. Commit <b>7a63202b</b>: “update greeting”.</p>
+        <li class="step sheet" data-step="1"><span class="step-n">01</span><h3>Push</h3><p>A push to main starts a GitLab CI/CD pipeline. Commit <b>7a63202b</b>: “update greeting”.</p>
           <pre class="console" aria-hidden="true"><span class="t-prompt">$</span> git push origin main
 commit <span class="t-host">7a63202b</span>  feat(app): update greeting
 pipeline <span class="t-host">#2911155655</span></pre></li>
-        <li class="step" data-step="2"><span class="step-n">02</span><h3>Test</h3><p>The FastAPI service is linted and tested before anything is built.</p>
+        <li class="step sheet" data-step="2"><span class="step-n">02</span><h3>Test</h3><p>The FastAPI service is linted and tested before anything is built.</p>
           <pre class="console" aria-hidden="true">stage <span class="t-task">test</span>
 lint and test      <span class="t-ok">passed</span>   16.7 s</pre></li>
-        <li class="step" data-step="3"><span class="step-n">03</span><h3>Build and publish</h3><p>The container image is tagged with the commit SHA and pushed to Docker Hub, so every server runs a version that traces back to exactly one commit.</p>
+        <li class="step sheet" data-step="3"><span class="step-n">03</span><h3>Build and publish</h3><p>The container image is tagged with the commit SHA and pushed to Docker Hub, so every server runs a version that traces back to exactly one commit.</p>
           <pre class="console" aria-hidden="true">stage <span class="t-task">build</span>
 image  <span class="t-host">brinidev/gcp-delivery-pipeline:7a63202b</span>
 build and push     <span class="t-ok">passed</span>   30.9 s</pre></li>
-        <li class="step" data-step="4"><span class="step-n">04</span><h3>Deploy</h3><p>Idempotent Ansible roles install Docker and run that exact image on both VMs, over SSH. Safe to retry.</p>
+        <li class="step sheet" data-step="4"><span class="step-n">04</span><h3>Deploy</h3><p>Idempotent Ansible roles install Docker and run that exact image on both VMs, over SSH. Safe to retry.</p>
           <pre class="console" aria-hidden="true"><span class="t-prompt">$</span> ansible-playbook deploy.yml -e app_version="$CI_COMMIT_SHORT_SHA"
 <span class="t-task">TASK [docker : Make sure Docker is running and starts on boot]</span>
 <span class="t-ok">ok:</span> <span class="t-host">[delivery-web-2]</span>  <span class="t-ok">ok:</span> <span class="t-host">[delivery-web-1]</span>
@@ -173,7 +193,7 @@ build and push     <span class="t-ok">passed</span>   30.9 s</pre></li>
 <span class="t-changed">changed:</span> <span class="t-host">[delivery-web-1]</span>  <span class="t-changed">changed:</span> <span class="t-host">[delivery-web-2]</span>
 <span class="t-task">TASK [app : Wait until the app answers its health check]</span>
 <span class="t-ok">ok:</span> <span class="t-host">[delivery-web-1]</span>  <span class="t-ok">ok:</span> <span class="t-host">[delivery-web-2]</span></pre></li>
-        <li class="step" data-step="5"><span class="step-n">05</span><h3>Live</h3><p>Each release is confirmed by a health check on both servers. Terraform created the two Compute Engine VMs and a tag-scoped firewall rule.</p>
+        <li class="step sheet" data-step="5"><span class="step-n">05</span><h3>Live</h3><p>Each release is confirmed by a health check on both servers. Terraform created the two Compute Engine VMs and a tag-scoped firewall rule.</p>
           <pre class="console" aria-hidden="true"><span class="t-host">delivery-web-1</span> : <span class="t-ok">ok=5</span> <span class="t-changed">changed=1</span> unreachable=0 <span class="t-ok">failed=0</span>
 <span class="t-host">delivery-web-2</span> : <span class="t-ok">ok=5</span> <span class="t-changed">changed=1</span> unreachable=0 <span class="t-ok">failed=0</span>
 <span class="t-ok">Job succeeded</span>  ·  84 s, no manual steps</pre></li>
@@ -191,12 +211,12 @@ build and push     <span class="t-ok">passed</span>   30.9 s</pre></li>
             <li class="row" data-s="5"><span class="r-name">live</span><span class="r-track"><i class="r-dot" style="left:calc(100% - 12px)"></i></span><span class="r-time">2 of 2</span></li>
           </ul>
           <pre class="stage-console" data-console></pre>
-          <p class="stage-cap">Bars drawn to scale from pipeline <a class="" href="https://gitlab.com/brinidev/gcp-delivery-pipeline/-/pipelines/2911155655" target="_blank" rel="noopener noreferrer">#2911155655</a>, Oct. 4, 2026, an earlier run from before the security scans were added.</p>
+          <p class="stage-cap">Bars drawn to scale from pipeline <a href="https://gitlab.com/brinidev/gcp-delivery-pipeline/-/pipelines/2911155655" target="_blank" rel="noopener noreferrer">#2911155655</a>, Oct. 4, 2026, an earlier run from before the security scans were added.</p>
         </div>
       </aside>
     </div>
 
-    <div class="decisions">
+    <div class="col sheet decisions">
       <h3 class="label">Decisions I can defend</h3>
       <ul class="cards">
         <li><b>Firewall scoped by network tag.</b>It opens ports 22 and 80 only on the two web VMs, never on other machines in the shared GCP project.</li>
@@ -205,19 +225,21 @@ build and push     <span class="t-ok">passed</span>   30.9 s</pre></li>
         <li><b>Scanned on every push.</b>gitleaks, Checkov, ansible-lint and Trivy fail the build on a finding. I fixed the Checkov findings, documented four accepted risks and patched the image to zero fixable high or critical vulnerabilities.</li>
       </ul>
       <p class="prod"><span>What production would add</span>IAP or a bastion host instead of SSH open to the internet · a load balancer and rolling deploys · a dynamic inventory · monitoring and alerts on the <code>/health</code> endpoint</p>
-      <p class="story-foot"><a class="btn btn-vermilion" href="https://gitlab.com/brinidev/gcp-delivery-pipeline" target="_blank" rel="noopener noreferrer">View on GitLab<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line-dark" href="https://gitlab.com/brinidev/gcp-delivery-pipeline/-/pipelines" target="_blank" rel="noopener noreferrer">Pipeline history<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line-dark" href="https://hub.docker.com/r/brinidev/gcp-delivery-pipeline" target="_blank" rel="noopener noreferrer">Image on Docker Hub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <p class="story-foot"><a class="btn btn-hi" href="https://gitlab.com/brinidev/gcp-delivery-pipeline" target="_blank" rel="noopener noreferrer">View on GitLab<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="https://gitlab.com/brinidev/gcp-delivery-pipeline/-/pipelines" target="_blank" rel="noopener noreferrer">Pipeline history<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="https://hub.docker.com/r/brinidev/gcp-delivery-pipeline" target="_blank" rel="noopener noreferrer">Image on Docker Hub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       <p class="note">The demo VMs are shut down to save cost, so the deploy step is switched off. The scans still run on every push. One <code>terraform apply</code> and a push bring the servers back.</p>
+      <p class="hand note note-r">the demo VMs are off to save cost<svg class="pen" aria-hidden="true"><use href="#i-pen-l"/></svg></p>
     </div>
   </div>
 </section>
 
-<section class="tf" aria-labelledby="tf-title">
+<section class="proj pos-r tfsec" aria-labelledby="tf-title" data-sheet>
   <div class="container">
-    <p class="eyebrow">Project 03 · Jul. 2026 - Aug. 2026</p>
-    <h2 class="tf-title" id="tf-title">GCP Infrastructure Automation with Terraform</h2>
-    <p class="tf-lead">Every Terraform change is checked by code first, then approved by a human before anything is applied. Try the gate.</p>
+    <div class="col sheet">
+      <p class="tab">Sheet 04 · Terraform</p>
+      <p class="eyebrow">Project 03 · Jul. 2026 - Aug. 2026</p>
+      <h2 class="p-title" id="tf-title">GCP Infrastructure Automation with Terraform</h2>
+      <p class="p-lead">Every Terraform change is checked by code first, then approved by a human before anything is applied. Try the gate.</p>
 
-    <div class="tf-grid">
       <div class="gate" data-gate data-state="waiting">
         <ol class="gate-flow" aria-label="How a Terraform change is reviewed and applied">
           <li class="g-done"><b>Pull request</b><i>Terraform change</i></li>
@@ -228,7 +250,7 @@ build and push     <span class="t-ok">passed</span>   30.9 s</pre></li>
           <li class="g-apply"><b>terraform apply</b><i class="g-apply-text">blocked</i></li>
         </ol>
         <figure class="comment" aria-label="A real comment posted by the review agent">
-          <div class="comment-bar"><span class="comment-who"><span class="comment-avatar" aria-hidden="true"></span>sinex-infra-review-agent-dev<span class="comment-tag">bot</span></span><a class="" href="https://github.com/sinex-cloud/infrastructure-terraform-gcp/pull/5" target="_blank" rel="noopener noreferrer">PR #5<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <div class="comment-bar"><span class="comment-who"><span class="comment-avatar" aria-hidden="true"></span>sinex-infra-review-agent-dev<span class="comment-tag">bot</span></span><a href="https://github.com/sinex-cloud/infrastructure-terraform-gcp/pull/5" target="_blank" rel="noopener noreferrer">PR #5<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           <div class="comment-body">
             <p class="comment-head"><svg class="ico ico-ok" aria-hidden="true"><use href="#i-check"/></svg>Policy Checks: passed</p>
             <p><b>Risk level:</b> Low</p>
@@ -237,91 +259,104 @@ build and push     <span class="t-ok">passed</span>   30.9 s</pre></li>
             <p><b>Required action:</b> None.</p>
           </div>
           <figcaption class="comment-foot"><span>Real comment from the review agent. The pass or fail line comes from code, the explanation from an AI.</span>
-            <span class="gate-actions"><button class="btn btn-vermilion btn-small" type="button" data-approve>Approve</button><button class="btn btn-line-dark btn-small" type="button" data-undo hidden>Reset</button></span></figcaption>
+            <span class="gate-actions"><button class="btn btn-pen btn-small" type="button" data-approve>Approve</button><button class="btn btn-line btn-small" type="button" data-undo hidden>Reset</button></span></figcaption>
         </figure>
         <p class="gate-cap" data-gate-cap>Nothing is applied until a person approves.</p>
       </div>
 
-      <div class="tf-text">
-        <h3 class="label">What I built</h3>
-        <ol class="built">
-          <li>Built an AI-assisted Terraform review: a GitHub App triggers a Cloud Run service on every pull request, Cloud Build runs the plan and policy checks that block risky changes such as <code>roles/owner</code> IAM grants, an LLM explains the plan in a PR comment, and a human approves before any apply</li>
-          <li>Packaged reusable Terraform modules (BigQuery, Cloud Storage, IAM, Cloud Run) versioned with Git tags, so a new dataset, bucket or IAM permission is a YAML edit</li>
-        </ol>
-        <p class="tf-links"><a class="btn btn-ink" href="https://github.com/sinex-cloud/infrastructure-terraform-gcp" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line-dark" href="https://github.com/sinex-cloud/gcp-foundation-module" target="_blank" rel="noopener noreferrer">Modules repo<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        <p class="stack">Terraform · GCP · Cloud Build · Cloud Run · GitHub Apps · Webhooks · BigQuery · IAM · Policy as Code · Python · YAML</p>
+      <h3 class="label">What I built</h3>
+      <ol class="built">
+        <li>Built an AI-assisted Terraform review: a GitHub App triggers a Cloud Run service on every pull request, Cloud Build runs the plan and policy checks that block risky changes such as <code>roles/owner</code> IAM grants, an LLM explains the plan in a PR comment, and a human approves before any apply</li>
+        <li>Packaged reusable Terraform modules (BigQuery, Cloud Storage, IAM, Cloud Run) versioned with Git tags, so a new dataset, bucket or IAM permission is a YAML edit</li>
+      </ol>
+      <p class="tf-links"><a class="btn btn-hi" href="https://github.com/sinex-cloud/infrastructure-terraform-gcp" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="https://github.com/sinex-cloud/gcp-foundation-module" target="_blank" rel="noopener noreferrer">Modules repo<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <p class="stack">Terraform · GCP · Cloud Build · Cloud Run · GitHub Apps · Webhooks · BigQuery · IAM · Policy as Code · Python · YAML</p>
+      <p class="hand note note-l">nothing is applied until a person approves<svg class="pen" aria-hidden="true"><use href="#i-pen"/></svg></p>
+    </div>
+  </div>
+</section>
+
+<section class="proj pos-l xp" id="experience" aria-labelledby="xp-title" data-sheet>
+  <div class="container">
+    <div class="col">
+      <div class="sheet">
+        <p class="tab">Sheet 05 · Experience</p>
+        <p class="eyebrow">Experience</p>
+        <h2 class="p-title" id="xp-title">Three internships, three different problems.</h2>
+      </div>
+      <ol class="xp-grid">
+        <li class="xp-card sheet">
+          <span class="xp-year" aria-hidden="true">2025</span>
+          <p class="xp-meta">Jul. 2025 - Aug. 2025 · Tunis, Tunisia</p>
+          <h3>Machine Learning Intern</h3><p class="xp-co">PwC Tunisia</p>
+          <details open><summary>What I did</summary><ul>
+            <li>Built MLOps pipelines to fine-tune Gemma on finance question answering</li>
+            <li>Covered data preparation, training, checkpoints and evaluation, with experiments tracked in MLflow</li></ul></details>
+          <p class="stack">Python · Gemma · MLflow · MLOps</p>
+        </li>
+        <li class="xp-card sheet">
+          <span class="xp-year" aria-hidden="true">2024</span>
+          <p class="xp-meta">May 2024 - Jun. 2024 · Sfax, Tunisia</p>
+          <h3>Security and Web Audit Intern</h3><p class="xp-co">Preventis</p>
+          <details open><summary>What I did</summary><ul>
+            <li>Audited a company website for security, performance and GDPR with Nikto and Lighthouse</li>
+            <li>Found missing HSTS and CSP headers, cookies without HttpOnly and exposed server details, then presented the report to the company and university</li></ul></details>
+          <p class="stack">Nikto · Lighthouse · GDPR</p>
+        </li>
+        <li class="xp-card sheet">
+          <span class="xp-year" aria-hidden="true">2023</span>
+          <p class="xp-meta">Jun. 2023 - Jul. 2023 · Tunis, Tunisia</p>
+          <h3>Software Engineering Intern</h3><p class="xp-co">Wimbee Beyond Expertise</p>
+          <details open><summary>What I did</summary><ul>
+            <li>Developed an LSTM stock-price forecasting pipeline (preprocessing, feature engineering, training, evaluation)</li>
+            <li>Served it through FastAPI with a Flask dashboard and live backtest</li></ul></details>
+          <p class="stack">Python · LSTM · FastAPI · Flask · REST APIs</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="proj pos-r skills" id="skills" aria-labelledby="sk-title" data-sheet>
+  <div class="container">
+    <div class="col sheet">
+      <p class="tab">Sheet 06 · Bill of materials</p>
+      <p class="eyebrow">Skills &amp; education</p>
+      <h2 class="p-title" id="sk-title">The toolbox</h2>
+      <div class="bom">
+        <div><h3 class="label">Cloud, infrastructure and CI/CD</h3><ul><li>AWS</li><li>Amazon EKS</li><li>GCP</li><li>Cloud Run</li><li>BigQuery</li><li>Kubernetes</li><li>Docker</li><li>Helm</li><li>Terraform</li><li>Ansible</li><li>IaC</li><li>GitHub Actions</li><li>GitLab CI/CD</li><li>Argo CD</li><li>Argo Rollouts</li></ul></div>
+        <div><h3 class="label">Observability and security</h3><ul><li>Prometheus</li><li>Grafana</li><li>PromQL</li><li>SLOs</li><li>k6</li><li>IAM</li><li>gitleaks</li><li>Checkov</li><li>Trivy</li><li>ansible-lint</li><li>Nikto</li><li>TLS</li><li>Policy as Code</li></ul></div>
+        <div><h3 class="label">Programming, tools and languages</h3><ul><li>Python</li><li>FastAPI</li><li>Flask</li><li>Git</li><li>Linux</li><li>MLflow</li><li>GitHub Apps</li><li>REST APIs</li><li>LLM APIs</li><li>English (fluent)</li><li>French (intermediate)</li><li>Arabic (native)</li></ul></div>
+      </div>
+      <div class="edu">
+        <div><h3 class="label">Education</h3><p class="edu-school">South Mediterranean University (MedTech)</p><p>Engineering Degree in Software Engineering (5-year program)</p><p class="edu-meta">Expected Jun. 2027 · Tunis, Tunisia</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="xp" id="experience" aria-labelledby="xp-title">
+<section class="proj pos-l contact" id="contact" data-sheet>
   <div class="container">
-    <p class="eyebrow">Experience</p>
-    <h2 class="section-title" id="xp-title">Three internships, three different problems.</h2>
-    <ol class="xp-grid">
-      <li class="xp-card">
-        <span class="xp-year" aria-hidden="true">2025</span>
-        <p class="xp-meta">Jul. 2025 - Aug. 2025 · Tunis, Tunisia</p>
-        <h3>Machine Learning Intern</h3><p class="xp-co">PwC Tunisia</p>
-        <details open><summary>What I did</summary><ul>
-          <li>Built MLOps pipelines to fine-tune Gemma on finance question answering</li>
-          <li>Covered data preparation, training, checkpoints and evaluation, with experiments tracked in MLflow</li></ul></details>
-        <p class="stack">Python · Gemma · MLflow · MLOps</p>
-      </li>
-      <li class="xp-card">
-        <span class="xp-year" aria-hidden="true">2024</span>
-        <p class="xp-meta">May 2024 - Jun. 2024 · Sfax, Tunisia</p>
-        <h3>Security and Web Audit Intern</h3><p class="xp-co">Preventis</p>
-        <details open><summary>What I did</summary><ul>
-          <li>Audited a company website for security, performance and GDPR with Nikto and Lighthouse</li>
-          <li>Found missing HSTS and CSP headers, cookies without HttpOnly and exposed server details, then presented the report to the company and university</li></ul></details>
-        <p class="stack">Nikto · Lighthouse · GDPR</p>
-      </li>
-      <li class="xp-card">
-        <span class="xp-year" aria-hidden="true">2023</span>
-        <p class="xp-meta">Jun. 2023 - Jul. 2023 · Tunis, Tunisia</p>
-        <h3>Software Engineering Intern</h3><p class="xp-co">Wimbee Beyond Expertise</p>
-        <details open><summary>What I did</summary><ul>
-          <li>Developed an LSTM stock-price forecasting pipeline (preprocessing, feature engineering, training, evaluation)</li>
-          <li>Served it through FastAPI with a Flask dashboard and live backtest</li></ul></details>
-        <p class="stack">Python · LSTM · FastAPI · Flask · REST APIs</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="skills" id="skills" aria-labelledby="sk-title">
-  <div class="container"><p class="eyebrow">Skills &amp; education</p><h2 class="section-title" id="sk-title">The toolbox</h2></div>
-  <div class="marquee" role="list" aria-label="Cloud, infrastructure and CI/CD"><ul class="mq mq-a"><li>AWS</li><li>Amazon EKS</li><li>GCP</li><li>Cloud Run</li><li>BigQuery</li><li>Kubernetes</li><li>Docker</li><li>Helm</li><li>Terraform</li><li>Ansible</li><li>IaC</li><li>GitHub Actions</li><li>GitLab CI/CD</li><li>Argo CD</li><li>Argo Rollouts</li><li aria-hidden="true">AWS</li><li aria-hidden="true">Amazon EKS</li><li aria-hidden="true">GCP</li><li aria-hidden="true">Cloud Run</li><li aria-hidden="true">BigQuery</li><li aria-hidden="true">Kubernetes</li><li aria-hidden="true">Docker</li><li aria-hidden="true">Helm</li><li aria-hidden="true">Terraform</li><li aria-hidden="true">Ansible</li><li aria-hidden="true">IaC</li><li aria-hidden="true">GitHub Actions</li><li aria-hidden="true">GitLab CI/CD</li><li aria-hidden="true">Argo CD</li><li aria-hidden="true">Argo Rollouts</li></ul></div>
-  <div class="marquee" role="list" aria-label="Observability and security"><ul class="mq mq-b"><li>Prometheus</li><li>Grafana</li><li>PromQL</li><li>SLOs</li><li>k6</li><li>IAM</li><li>gitleaks</li><li>Checkov</li><li>Trivy</li><li>ansible-lint</li><li>Nikto</li><li>TLS</li><li>Policy as Code</li><li aria-hidden="true">Prometheus</li><li aria-hidden="true">Grafana</li><li aria-hidden="true">PromQL</li><li aria-hidden="true">SLOs</li><li aria-hidden="true">k6</li><li aria-hidden="true">IAM</li><li aria-hidden="true">gitleaks</li><li aria-hidden="true">Checkov</li><li aria-hidden="true">Trivy</li><li aria-hidden="true">ansible-lint</li><li aria-hidden="true">Nikto</li><li aria-hidden="true">TLS</li><li aria-hidden="true">Policy as Code</li></ul></div>
-  <div class="marquee" role="list" aria-label="Programming, tools and languages"><ul class="mq mq-c"><li>Python</li><li>FastAPI</li><li>Flask</li><li>Git</li><li>Linux</li><li>MLflow</li><li>GitHub Apps</li><li>REST APIs</li><li>LLM APIs</li><li>English (fluent)</li><li>French (intermediate)</li><li>Arabic (native)</li><li aria-hidden="true">Python</li><li aria-hidden="true">FastAPI</li><li aria-hidden="true">Flask</li><li aria-hidden="true">Git</li><li aria-hidden="true">Linux</li><li aria-hidden="true">MLflow</li><li aria-hidden="true">GitHub Apps</li><li aria-hidden="true">REST APIs</li><li aria-hidden="true">LLM APIs</li><li aria-hidden="true">English (fluent)</li><li aria-hidden="true">French (intermediate)</li><li aria-hidden="true">Arabic (native)</li></ul></div>
-  <div class="container edu">
-    <div><h3 class="label">Education</h3><p class="edu-school">South Mediterranean University (MedTech)</p><p>Engineering Degree in Software Engineering (5-year program)</p><p class="edu-meta">Expected Jun. 2027 · Tunis, Tunisia</p></div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="container contact-grid">
-   <div class="contact-main">
-    <p class="eyebrow">Contact</p>
-    <h2 class="contact-title">Hiring a Cloud&nbsp;&amp;&nbsp;DevOps intern for&nbsp;<span class="hl">2027</span>?</h2>
-    <p class="contact-lead">Capstone project internship (PFE) starting January 2027, preferably 4 to 6 months, anywhere in the world. Email is the fastest way to reach me.</p>
-    <div class="email-row">
-      <a class="email" href="mailto:ahmed.brini@medtech.tn">ahmed.brini@medtech.tn</a>
-      <button class="btn btn-line btn-small" type="button" data-copy="ahmed.brini@medtech.tn"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Copy</span></button>
+    <div class="col sheet">
+      <p class="tab">Sheet 07 · Contact</p>
+      <p class="eyebrow">Contact</p>
+      <h2 class="contact-title">Hiring a Cloud&nbsp;&amp;&nbsp;DevOps intern for&nbsp;<span class="hl">2027</span>?</h2>
+      <p class="contact-lead">Capstone project internship (PFE) starting January 2027, preferably 4 to 6 months, anywhere in the world. Email is the fastest way to reach me.</p>
+      <div class="email-row">
+        <a class="email" href="mailto:ahmed.brini@medtech.tn">ahmed.brini@medtech.tn</a>
+        <button class="btn btn-line btn-small" type="button" data-copy="ahmed.brini@medtech.tn"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-hi" href="Ahmed_Brini_Resume.pdf" download>Download resume<svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/ahmedbrini/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="https://gitlab.com/brinidev" target="_blank" rel="noopener noreferrer">GitLab<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="https://github.com/sinex-cloud" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="sign hand">Ahmed</p>
     </div>
-    <div class="contact-links">
-      <a class="btn btn-vermilion" href="Ahmed_Brini_Resume.pdf" download>Download resume<svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
-      <a class="btn btn-line" href="https://www.linkedin.com/in/ahmedbrini/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="https://gitlab.com/brinidev" target="_blank" rel="noopener noreferrer">GitLab<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="https://github.com/sinex-cloud" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-   </div>
-   <figure class="portrait"><img src="ahmed.jpg" width="900" height="900" alt="Portrait of Ahmed Brini" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 </main>
 
-<footer class="site-footer"><div class="container footer-row"><span>© 2026 Ahmed Brini</span><span>Plain HTML, CSS and JavaScript. No tracking.</span><a href="#top">Back to top</a></div></footer>
+<footer class="site-footer"><div class="container footer-row"><span>Drawn by Ahmed Brini · Tunis, Tunisia · Rev. 2026-12</span><span>HTML, CSS and JavaScript, with three.js for the 3D. No tracking.</span><a href="#top">Back to top</a></div></footer>
 <script src="main.js" defer></script>
 </body>
 </html>
