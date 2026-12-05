@@ -4,30 +4,10 @@
   root.classList.add("js");
   const tell = (detail) => dispatchEvent(new CustomEvent("world", { detail }));
 
-  // Scroll story: the sticky pipeline follows whichever step is in the middle of the screen
-  const stage = document.querySelector("[data-stage]");
-  if (stage) {
-    const steps = [...document.querySelectorAll(".step")];
-    const rows = [...stage.querySelectorAll(".row")];
-    const con = stage.querySelector("[data-console]");
-    const status = stage.querySelector(".status");
-    const timer = stage.querySelector(".st-timer");
-    const secs = ["0 s", "0 s", "17 s", "48 s", "84 s", "84 s"];
-    const show = (n) => {
-      steps.forEach((s) => s.classList.toggle("on", +s.dataset.step === n));
-      rows.forEach((r) => {
-        const s = +r.dataset.s;
-        r.classList.toggle("on", s === n);
-        r.classList.toggle("done", s < n);
-      });
-      const src = steps[n - 1].querySelector(".console");
-      con.innerHTML = src ? src.innerHTML : "";
-      const done = n === 5;
-      status.dataset.state = done ? "passed" : "running";
-      status.querySelector(".status-text").textContent = done ? "passed" : "running";
-      timer.textContent = secs[n];
-      tell({ type: "step", n });
-    };
+  // Scroll story: the step in the middle of the screen is lit, and the 3D pipeline follows it
+  const steps = [...document.querySelectorAll(".step")];
+  if (steps.length) {
+    const show = (n) => { steps.forEach((s) => s.classList.toggle("on", +s.dataset.step === n)); tell({ type: "step", n }); };
     show(1);
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => { if (e.isIntersecting) show(+e.target.dataset.step); });

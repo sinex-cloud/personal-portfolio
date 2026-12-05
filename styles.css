@@ -176,36 +176,17 @@ code { font: 500 .88em var(--mono); background: rgba(212,232,255,.12); border-ra
 
 /* GCP story */
 .story .container { display: grid; gap: clamp(32px, 5vw, 64px); }
-.story-grid { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 400px); justify-content: space-between; gap: 40px; align-items: start; }
+.story-grid { display: grid; grid-template-columns: minmax(0, 640px); justify-content: start; gap: 40px; align-items: start; }
 .step { min-height: 58vh; display: grid; align-content: center; gap: 12px; margin-block: 3vh; opacity: .4; transition: opacity .35s, border-color .35s; }
 .step.on { opacity: 1; border-color: var(--hi); }
 .step-n { font: 500 12px/1 var(--mono); color: var(--pen); letter-spacing: .1em; }
 .step h3 { font: 800 clamp(1.7rem, 1.2rem + 1.4vw, 2.4rem)/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
 .step p { color: var(--muted); font-size: 1rem; }
 .step p b { color: var(--tx); }
-.step .console { display: none; }
-.stage { position: sticky; top: 92px; }
-.stage-in { background: rgba(5, 26, 51, .9); border: 1px solid var(--ln-dim); padding: 18px 20px 16px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.stage-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; font: 400 12px/1.4 var(--mono); padding-bottom: 14px; border-bottom: 1px dashed var(--ln-dim); }
-.st-state { display: inline-flex; align-items: center; gap: 12px; }
-.st-timer { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
-.rows { padding-block: 8px 4px; }
-.row { display: grid; grid-template-columns: 58px minmax(0, 1fr) 78px; gap: 14px; align-items: center; height: 40px; font: 400 12px/1 var(--mono); }
-.r-name { text-transform: uppercase; letter-spacing: .09em; font-size: 11px; color: var(--muted); }
-.r-time { text-align: right; color: var(--muted); white-space: nowrap; }
-.r-track { position: relative; height: 14px; background: linear-gradient(var(--ln-dim), var(--ln-dim)) 0 50% / 100% 1px no-repeat; }
-.r-bar { position: absolute; top: 1px; height: 12px; background: rgba(212,232,255,.22); transform-origin: left; transition: background-color .4s, transform .8s cubic-bezier(.2,.7,.2,1); }
-.r-dot { position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--screen); border: 2px solid var(--ln-dim); transition: background-color .3s, border-color .3s, transform .3s; }
-.row.on .r-bar { background: var(--hi); }
-.row.on .r-dot { background: var(--hi); border-color: var(--hi); transform: scale(1.25); }
-.row.done .r-bar { background: var(--ok); }
-.row.done .r-dot { background: var(--ok); border-color: var(--ok); }
-.row.on .r-name, .row.on .r-time, .row.done .r-name { color: var(--tx); }
-.js .row:not(.on):not(.done) .r-bar { transform: scaleX(0.02); }
-.stage-console, .console { margin: 0; font: 400 12px/1.7 var(--mono); color: #D6E7FF; background: var(--screen); border: 1px solid var(--ln-dim); padding: 12px 14px; overflow-x: auto; white-space: pre; }
-.stage-console { margin-top: 10px; min-height: 9.6em; }
-.stage-cap { margin-top: 12px; font: 400 11.5px/1.5 var(--mono); color: var(--muted); }
-.stage-cap a { text-decoration: underline; text-underline-offset: 3px; }
+.step .console { margin-top: 8px; }
+.story-cap { margin: 4px 0 40px; max-width: 640px; }
+.story-cap a { text-decoration: underline; text-underline-offset: 3px; }
+.console { margin: 0; font: 400 12px/1.7 var(--mono); color: #D6E7FF; background: var(--screen); border: 1px solid var(--ln-dim); padding: 12px 14px; overflow-x: auto; white-space: pre; }
 .t-prompt, .t-ok { color: var(--ok); } .t-task { color: var(--lilac); } .t-changed { color: var(--amber); } .t-host { color: var(--cyan); }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .cards li { border: 1px dashed var(--ln-dim); padding: 16px 16px; color: var(--muted); font-size: 14px; line-height: 1.55; transition: border-color .2s, transform .2s; }
@@ -312,7 +293,6 @@ code { font: 500 .88em var(--mono); background: rgba(212,232,255,.12); border-ra
   .hero-side { grid-template-columns: auto 1fr; justify-items: start; align-items: center; order: -1; gap: 10px 22px; }
   .polaroid { width: 150px; padding: 8px 8px 10px; grid-row: span 2; }
   .polaroid figcaption { font-size: 1.1rem; padding-top: 6px; }
-  .stage { display: none; }
   .story-grid { grid-template-columns: minmax(0, 1fr); }
   .step { min-height: 0; opacity: 1; margin-block: 0; border-left: 3px solid var(--hi); }
   .step .console { display: block; margin-top: 8px; }
