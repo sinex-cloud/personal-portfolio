@@ -277,4 +277,4 @@ function frame(now){
 }
 window.__p={get s(){return{cur,B,mix,intro,tau,kind,pipe,gateT,slam,job,hub,dest,quality,N}},setDest,setHub};
 mode(true);
-})();
+})().finally(()=>document.documentElement.classList.remove('boot'));

@@ -21,7 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('boot');setTimeout(()=>document.documentElement.classList.remove('boot'),5000)</script>
 <style>
+.boot body>*{visibility:hidden}
+
 @property --bg{syntax:'<color>';inherits:true;initial-value:#151b2a}
 :root{--bg:#151b2a;transition:--bg 1.2s;--ink:#eef2f8;--mute:#a9b5c8;--line:#455169;--warm:#f0b07c;--bad:#ff7a6e;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
@@ -1026,7 +1029,7 @@ function frame(now){
 }
 window.__p={get s(){return{cur,B,mix,intro,tau,kind,pipe,gateT,slam,job,hub,dest,quality,N}},setDest,setHub};
 mode(true);
-})();
+})().finally(()=>document.documentElement.classList.remove('boot'));
 </script>
 </body>
 </html>
